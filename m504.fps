@@ -1,0 +1,35 @@
+sector|name|type|tier|version|reliance|comment||m0||e1:"comment == '100 product gcc'"
+
+# ---------------------------------------------
+# POSTGRESQL + TIMESCALEDB C++ CRUD - PostgreSQL + TimescaleDB C++ 数据库操作
+# 提供类型安全的 C++ 接口进行数据库 CRUD 操作
+# ---------------------------------------------
+
+# 数据库连接和基础类型
+504|dbconn|FCTN|0+|v1|libpq|database connection: pg_conn_t, connection pool, error handling
+504|dbconn|FCTN|1+|v1|f504dbconn0v1.hh|connection management: connect, disconnect, reconnect, health check
+
+# 基础 CRUD 操作
+504|dbcrud|FCTN|0+|v1|f504dbconn1v1.hh|CRUD types: query_result_t, parameter binding, data types
+504|dbcrud|FCTN|1+|v1|f504dbcrud0v1.hh|CRUD operations: create, read, update, delete, execute_query
+504|dbcrud|FCTN|2+|v1|f504dbcrud1v1.hh|advanced CRUD: batch operations, transactions, prepared statements
+
+# TimescaleDB 特定功能
+504|timescale|FCTN|0+|v1|f504dbcrud2v1.hh|TimescaleDB types: hypertable_t, chunk_t, compression settings
+504|timescale|FCTN|1+|v1|f504timescale0v1.hh|TimescaleDB operations: create_hypertable, add_chunk, compress_chunk
+504|timescale|FCTN|2+|v1|f504timescale1v1.hh|TimescaleDB advanced: continuous aggregates, retention policies, data tiering
+
+# 数据模型和示例
+504|dbmodel|FCTN|0+|v1|f504timescale2v1.hh|data models: time_series_t, metric_t, sample_t
+504|dbmodel|FCTN|1+|v1|f504dbmodel0v1.hh, f504dbcrud1v1.hh|model operations: insert_metric, query_range, aggregate_data
+
+# ---------------------------------------------
+
+# 演示程序
+504|dbdemo|ACTN|0+|v1|f504dbmodel1v1.hh|PostgreSQL + TimescaleDB demo: interactive CRUD operations
+
+# ---------------------------------------------
+
+504|dbdemo|EXTN|0+|v1|f504dbmodel1v1.hh|PostgreSQL + TimescaleDB demo: interactive CRUD operations
+
+
